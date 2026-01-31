@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Onboarding | Faysal DigiMall</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #f8fafc; 
+            color: #0f172a;
+        }
+        .step-content { display: none; }
+        .step-content.active { display: block; animation: fadeIn 0.4s ease-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Active/Completed States */
+        .step-indicator.active .dot { background-color: #4f46e5; box-shadow: 0 0 0 4px #e0e7ff; }
+        .step-indicator.active .step-label { color: #4f46e5; font-weight: 700; }
+        .step-indicator.completed .dot { background-color: #10b981; }
+        .step-indicator.completed .line { background-color: #10b981; }
+
+        .custom-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        .node-active { background-color: #f1f5f9; color: #4f46e5; font-weight: 600; border-left: 4px solid #4f46e5; }
+        @media (min-width: 1024px) {
+            .node-active { border-left: none; border-right: 4px solid #4f46e5; }
+        }
+        
+        .category-pane { height: 350px; }
+        @media (min-width: 1024px) {
+            .category-pane { height: 500px; }
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #4f46e5 !important;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1) !important;
+            outline: none !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased">
+
+    <div class="flex flex-col lg:flex-row min-h-screen relative">
+        <!-- SIDEBAR / TOPBAR -->
+        <header class="w-full lg:w-80 bg-white border-b lg:border-r border-slate-200 p-5 lg:p-8 lg:sticky lg:top-0 lg:h-screen flex flex-col z-40">
+            <div class="mb-6 lg:mb-12 flex items-center justify-between lg:block">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight">Faysal DigiMall</span>
+                </div>
+                <div class="hidden lg:block mt-6">
+                    <h1 class="text-lg font-bold text-slate-900">Vendor Registration</h1>
+                    <p class="text-sm text-slate-500 mt-1">Join our marketplace today</p>
+                </div>
+            </div>
+
+            <!-- Horizontal scroll on mobile, Vertical on desktop -->
+            <nav class="flex lg:flex-col overflow-x-auto lg:overflow-x-visible pb-4 lg:pb-0 gap-6 lg:gap-8 custom-scroll scroll-smooth lg:flex-1">
+                <div class="step-indicator active flex items-start gap-4 shrink-0 lg:shrink" id="nav-step-0">
+                    <div class="flex flex-col items-center">
+                        <div class="dot w-4 h-4 rounded-full bg-slate-200 border-2 border-white shadow-sm transition-all duration-300"></div>
+                        <div class="line hidden lg:block w-0.5 h-12 bg-slate-100 mt-2"></div>
+                    </div>
+                    <div class="pt-0.5 whitespace-nowrap lg:whitespace-normal">
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Step 01</span>
+                        <span class="step-label text-sm text-slate-600">Identity</span>
+                    </div>
+                </div>
+
+                <div class="step-indicator flex items-start gap-4 shrink-0 lg:shrink" id="nav-step-1">
+                    <div class="flex flex-col items-center">
+                        <div class="dot w-4 h-4 rounded-full bg-slate-200 border-2 border-white shadow-sm transition-all duration-300"></div>
+                        <div class="line hidden lg:block w-0.5 h-12 bg-slate-100 mt-2"></div>
+                    </div>
+                    <div class="pt-0.5 whitespace-nowrap lg:whitespace-normal">
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Step 02</span>
+                        <span class="step-label text-sm text-slate-600">Business</span>
+                    </div>
+                </div>
+
+                <div class="step-indicator flex items-start gap-4 shrink-0 lg:shrink" id="nav-step-2">
+                    <div class="flex flex-col items-center">
+                        <div class="dot w-4 h-4 rounded-full bg-slate-200 border-2 border-white shadow-sm transition-all duration-300"></div>
+                        <div class="line hidden lg:block w-0.5 h-12 bg-slate-100 mt-2"></div>
+                    </div>
+                    <div class="pt-0.5 whitespace-nowrap lg:whitespace-normal">
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Step 03</span>
+                        <span class="step-label text-sm text-slate-600">Banking</span>
+                    </div>
+                </div>
+
+                <div class="step-indicator flex items-start gap-4 shrink-0 lg:shrink" id="nav-step-3">
+                    <div class="flex flex-col items-center">
+                        <div class="dot w-4 h-4 rounded-full bg-slate-200 border-2 border-white shadow-sm transition-all duration-300"></div>
+                        <div class="line hidden lg:block w-0.5 h-12 bg-slate-100 mt-2"></div>
+                    </div>
+                    <div class="pt-0.5 whitespace-nowrap lg:whitespace-normal">
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Step 04</span>
+                        <span class="step-label text-sm text-slate-600">Documents</span>
+                    </div>
+                </div>
+
+                <div class="step-indicator flex items-start gap-4 shrink-0 lg:shrink" id="nav-step-4">
+                    <div class="flex flex-col items-center">
+                        <div class="dot w-4 h-4 rounded-full bg-slate-200 border-2 border-white shadow-sm transition-all duration-300"></div>
+                    </div>
+                    <div class="pt-0.5 whitespace-nowrap lg:whitespace-normal">
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Step 05</span>
+                        <span class="step-label text-sm text-slate-600">Categories</span>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="hidden lg:block pt-6 border-t border-slate-100">
+                <p class="text-[10px] text-slate-400 font-medium uppercase tracking-widest">Support: <a href="mailto:support@digimall.pk" class="text-indigo-600 underline">support@digimall.pk</a></p>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-1 px-4 py-8 md:p-8 lg:p-12 max-w-5xl mx-auto w-full">
+            <form id="regForm" onsubmit="return false">
+                
+                <!-- STEP 1: IDENTITY -->
+                <section id="step1" class="step-content active">
+                    <div class="mb-8">
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">Identity Verification</h2>
+                        <p class="text-slate-500 mt-2">Verify your WhatsApp number to secure your application.</p>
+                    </div>
+
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200 max-w-lg">
+                        <label class="block text-sm font-bold text-slate-700 mb-2">WhatsApp Contact</label>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="tel" placeholder="+92 3XX XXXXXXX" class="flex-1 p-4 bg-slate-50 border border-slate-200 rounded-xl text-lg font-semibold tracking-wide">
+                            <button type="button" onclick="sendOTP()" class="bg-indigo-600 text-white p-4 sm:px-6 rounded-xl font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-100 active:scale-95">Send OTP</button>
+                        </div>
+
+                        <div id="otp_box" class="hidden mt-8 animate-fadeIn">
+                            <label class="block text-sm font-bold text-slate-700 mb-3 text-center">4-Digit Verification Code</label>
+                            <input type="text" maxlength="4" class="w-full p-5 text-center text-4xl font-black tracking-[0.5em] sm:tracking-[1em] border-2 border-indigo-50 rounded-2xl bg-indigo-50/30 text-indigo-600" placeholder="0000">
+                            <p class="text-center text-xs text-slate-400 mt-4">Didn't receive code? <button type="button" class="text-indigo-600 font-bold hover:underline">Resend</button></p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STEP 2: BUSINESS -->
+                <section id="step2" class="step-content">
+                    <div class="mb-8">
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">Business Profile</h2>
+                        <p class="text-slate-500 mt-2">Provide your legal business information.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                        <div class="md:col-span-2">
+                            <label class="text-xs font-bold text-slate-400 uppercase tracking-widest">Business Name</label>
+                            <input type="text" placeholder="Registered Company Name" class="w-full mt-2 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-400 uppercase tracking-widest">Email Address</label>
+                            <input type="email" placeholder="contact@company.pk" class="w-full mt-2 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-400 uppercase tracking-widest">Official Website</label>
+                            <input type="url" placeholder="https://www.yoursite.pk" class="w-full mt-2 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-400 uppercase tracking-widest">Country</label>
+                            <select class="w-full mt-2 p-4 rounded-xl bg-white border border-slate-200 shadow-sm appearance-none"><option>Pakistan</option></select>
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-400 uppercase tracking-widest">City</label>
+                            <input type="text" placeholder="e.g. Lahore" class="w-full mt-2 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="text-xs font-bold text-slate-400 uppercase tracking-widest">Postal Address</label>
+                            <textarea placeholder="Full office or warehouse location" class="w-full mt-2 p-4 rounded-xl bg-white border border-slate-200 shadow-sm" rows="3"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STEP 3: BANKING -->
+                <section id="step3" class="step-content">
+                    <div class="mb-8">
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">Account Information</h2>
+                        <p class="text-slate-500 mt-2">Secure payment information.</p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="p-6 md:p-8 bg-white border border-slate-200 rounded-[2rem] shadow-sm">
+                            <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-widest mb-6 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px]">1</span>
+                                Bank Details
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="md:col-span-2">
+                                    <label class="text-xs font-bold text-slate-400 uppercase">Bank Name</label>
+                                    <input type="text" class="w-full mt-2 p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold text-slate-400 uppercase">Account Number</label>
+                                    <input type="text" class="w-full mt-2 p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold text-slate-400 uppercase">IBAN Number</label>
+                                    <input type="text" placeholder="PK00XXXX" class="w-full mt-2 p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 md:p-8 bg-indigo-950 text-white rounded-[2rem] shadow-xl">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="text-xs font-bold text-slate-400 uppercase">NTN Status</label>
+                                    <select class="w-full mt-2 p-4 rounded-xl bg-white/10 border-none text-white focus:ring-2 focus:ring-indigo-500">
+                                        <option class="text-slate-900">Active Filer</option>
+                                        <option class="text-slate-900">Non-Filer</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold text-slate-400 uppercase">Account Type</label>
+                                    <select class="w-full mt-2 p-4 rounded-xl bg-white/10 border-none text-white focus:ring-2 focus:ring-indigo-500">
+                                        <option class="text-slate-900">Business (Pvt Ltd)</option>
+                                        <option class="text-slate-900">Sole Proprietor</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold text-slate-100 uppercase">NTN Number</label>
+                                    <input type="text" class="w-full mt-2 p-4 rounded-xl bg-white/10 border-none text-white focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold text-slate-100 uppercase">STRN Number</label>
+                                    <input type="text" class="w-full mt-2 p-4 rounded-xl bg-white/10 border-none text-white focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STEP 4: DOCUMENTS -->
+                <section id="step4" class="step-content">
+                    <div class="mb-8">
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">Documents</h2>
+                        <p class="text-slate-500 mt-2">High resolution scans for account activation.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+                        <!-- Upload Card -->
+                        <div class="p-6 bg-white border-2 border-dashed border-slate-200 rounded-2xl flex flex-col items-center justify-center text-center hover:border-indigo-500 transition-all cursor-pointer bg-slate-50/30 group">
+                            <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                            </div>
+                            <span class="text-xs font-bold text-slate-800 uppercase">Store Logo</span>
+                            <span class="text-[10px] text-slate-400 mt-1 mb-4">PNG/JPG up to 2MB</span>
+                            <input type="file" class="hidden" id="file_logo">
+                            <button type="button" onclick="document.getElementById('file_logo').click()" class="text-xs font-bold text-indigo-600 py-2 px-4 bg-white border border-indigo-100 rounded-lg shadow-sm">Upload File</button>
+                        </div>
+
+                        <div class="p-6 bg-white border-2 border-dashed border-slate-200 rounded-2xl flex flex-col items-center justify-center text-center hover:border-indigo-500 transition-all cursor-pointer bg-slate-50/30 group">
+                            <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                            </div>
+                            <span class="text-xs font-bold text-slate-800 uppercase">Registration Doc</span>
+                            <span class="text-[10px] text-slate-400 mt-1 mb-4">PDF/JPG official scan</span>
+                            <input type="file" class="hidden" id="file_reg">
+                            <button type="button" onclick="document.getElementById('file_reg').click()" class="text-xs font-bold text-indigo-600 py-2 px-4 bg-white border border-indigo-100 rounded-lg shadow-sm">Upload File</button>
+                        </div>
+
+                        <div class="p-6 bg-white border border-slate-200 rounded-2xl sm:col-span-2">
+                            <span class="text-xs font-bold text-slate-400 uppercase block mb-4">Identity Document (CNIC)</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="p-4 bg-slate-50 rounded-xl border border-dashed border-slate-200 flex items-center justify-between">
+                                    <span class="text-xs font-bold text-slate-500 uppercase">Front Side</span>
+                                    <button type="button" class="text-xs font-bold text-indigo-600 px-3 py-1.5 bg-indigo-50 rounded-md">Browse</button>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-xl border border-dashed border-slate-200 flex items-center justify-between">
+                                    <span class="text-xs font-bold text-slate-500 uppercase">Back Side</span>
+                                    <button type="button" class="text-xs font-bold text-indigo-600 px-3 py-1.5 bg-indigo-50 rounded-md">Browse</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-white border border-slate-200 rounded-2xl sm:col-span-2">
+                            <span class="text-xs font-bold text-slate-400 uppercase block mb-4">Banners</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="p-4 bg-slate-50 rounded-xl border border-dashed border-slate-200 flex items-center justify-between">
+                                    <span class="text-xs font-bold text-slate-500 uppercase">Desktop (1319x290)</span>
+                                    <button type="button" class="text-xs font-bold text-indigo-600 px-3 py-1.5 bg-indigo-50 rounded-md">Browse</button>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-xl border border-dashed border-slate-200 flex items-center justify-between">
+                                    <span class="text-xs font-bold text-slate-500 uppercase">Mobile (343x174)</span>
+                                    <button type="button" class="text-xs font-bold text-indigo-600 px-3 py-1.5 bg-indigo-50 rounded-md">Browse</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STEP 5: CATEGORIES -->
+                <section id="step5" class="step-content">
+                    <div class="mb-6">
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">Categories</h2>
+                        <p class="text-slate-500 mt-1">Select where your products should be listed.</p>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-[2rem] overflow-hidden shadow-sm flex flex-col lg:flex-row lg:divide-x divide-slate-100">
+                        <!-- L1 Column -->
+                        <div class="w-full lg:w-1/4 flex flex-col bg-white">
+                            <div class="p-4 bg-slate-50 border-b text-[10px] font-black text-slate-400 uppercase">Category</div>
+                            <div id="l1-list" class="lg:h-[500px] overflow-y-auto custom-scroll flex lg:flex-col"></div>
+                        </div>
+                        <!-- L2 Column -->
+                        <div id="l2-container" class="w-full lg:w-1/4 flex flex-col hidden bg-slate-50/20">
+                            <div class="p-4 bg-indigo-50/30 border-b text-[10px] font-black text-indigo-400 uppercase">Sub-Category</div>
+                            <div id="l2-list" class="lg:h-[500px] overflow-y-auto custom-scroll flex lg:flex-col"></div>
+                        </div>
+                        <!-- L3 Column -->
+                        <div id="l3-container" class="w-full lg:w-1/4 flex flex-col hidden bg-white">
+                            <div class="p-4 bg-emerald-50/30 border-b text-[10px] font-black text-emerald-400 uppercase">Products</div>
+                            <div id="l3-list" class="lg:h-[500px] overflow-y-auto custom-scroll flex lg:flex-col"></div>
+                        </div>
+                        <!-- L4 Selection -->
+                        <div id="l4-container" class="w-full lg:w-1/4 flex flex-col hidden bg-amber-50/10">
+                            <div class="p-4 bg-amber-50/30 border-b text-[10px] font-black text-amber-400 uppercase">Attributes</div>
+                            <div id="l4-list" class="lg:h-[500px] p-4 overflow-y-auto custom-scroll space-y-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- Selected Categories Summary -->
+                    <div id="selection-summary" class="mt-8 bg-slate-900 p-6 md:p-8 rounded-[2rem] hidden animate-fadeIn shadow-2xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Selected Items (<span id="sel-count">0</span>)</h3>
+                            <button type="button" onclick="clearAllSelections()" class="text-[10px] font-bold text-red-400 hover:text-red-300 uppercase">Reset All</button>
+                        </div>
+                        <div id="summary-tags" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+                    </div>
+                </section>
+
+                <!-- NAVIGATION FOOTER -->
+                <div class="mt-12 flex flex-col sm:flex-row items-center gap-4 py-8 border-t border-slate-200">
+                    <button type="button" id="prevBtn" onclick="nextPrev(-1)" class="w-full sm:w-auto px-8 py-4 bg-white border border-slate-200 rounded-xl text-slate-600 font-bold hover:bg-slate-50 transition-all hidden active:scale-95">Go Back</button>
+                    <button type="button" id="nextBtn" onclick="nextPrev(1)" class="w-full sm:w-auto sm:ml-auto px-10 py-4 bg-indigo-600 text-white rounded-xl font-bold text-lg shadow-xl shadow-indigo-100 hover:bg-indigo-700 transition-all active:scale-95">Continue Onboarding</button>
+                </div>
+
+            </form>
+        </main>
+    </div>
+
+    <!-- NOTIFICATION SYSTEM -->
+    <div id="msgBox" class="fixed bottom-6 right-6 left-6 md:left-auto md:bottom-10 md:right-10 transform translate-y-32 opacity-0 transition-all duration-500 bg-white border border-slate-200 shadow-2xl p-4 rounded-2xl z-[100] flex items-center gap-4 md:max-w-sm">
+        <div class="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        </div>
+        <div>
+            <p id="msgText" class="text-sm font-bold text-slate-800 leading-tight"></p>
+        </div>
+    </div>
+
+    <script>
+        const categoryData = {
+            "Electronics": {
+                "Phones": {
+                    "Smart Phones": null,
+                    "Tablets & Ipads": null,
+                    "Phone Accessories": ["Chargers", "Cases & Covers", "Screen Protectors", "Power Banks", "Earphones & Headphones", "Selfie Sticks & Tripods"]
+                },
+                "Home Appliances": {
+                    "Air Conditioners": ["Invertor", "Non Invertor", "Floor Standing"],
+                    "Refrigerator & Freezer": null,
+                    "Washing Machines": null,
+                    "Kitchen Appliances": ["Food Processor", "Juicer", "Toaster", "Air Fryers", "Microwave & Ovens", "Water Dispensers", "Coffee & Tea", "Dough Maker"],
+                    "Cooling & Heating": ["Room Coolers", "Air Purifiers", "Humidifier"],
+                    "Power Generation": ["Generator", "UPS", "Solar Panels", "Inverters", "Batteries"]
+                },
+                "LED TVs, Audio & Cameras": {
+                    "Smart TV": null,
+                    "Projectors": null,
+                    "Basic TV": null,
+                    "Sound & Home Theaters": ["Home Theaters", "Speakers"],
+                    "Cameras": null
+                },
+                "Computing & Gaming": { "Laptops": null, "Desktops & Pc": null, "Monitors": null, "Gaming Chair": null }
+            },
+            "Life Style": {
+                "Home & Living": { "Bedding": null, "Bathing": null, "Décor": null },
+                "Kitchen & Dining": { "Cookware & Bakeware": null, "Glasses & Drinkware": null, "Kitchen Utensils": null },
+                "Furniture": { "Sofas & Chairs": null, "Bedroom Set": null, "Coffee Tables": null },
+                "Laundry & Cleaning": { "Mops & Brooms": null }
+            },
+            "Fashion": {
+                "Women": { "Bags": null, "Wallets": null, "Jewellery": null, "Beauty Makeup": null, "Mother & Baby": null },
+                "Men": { "Shirts": null, "Wallets": null },
+                "Fragrances": { "Men": null, "Women": null, "Unisex": null }
+            },
+            "Automotive": {
+                "Motor Bikes": { "Conventional Motor Bikes": null, "Electric Motor Bikes": null },
+                "Car Accessories": { "Interior": null, "Exterior": null }
+            },
+            "Hispeed": { "Standard": null }
+        };
+
+        let currentStep = 0;
+        let selectedItems = new Set();
+        const steps = document.getElementsByClassName("step-content");
+
+        function initL1() {
+            const list = document.getElementById('l1-list');
+            list.innerHTML = '';
+            Object.keys(categoryData).forEach(cat => {
+                const div = document.createElement('div');
+                div.className = "p-4 text-xs font-semibold text-slate-600 cursor-pointer hover:bg-slate-50 transition-colors flex justify-between items-center l1-node shrink-0 lg:shrink w-auto lg:w-full";
+                div.innerHTML = `<span class="whitespace-nowrap">${cat}</span><svg class="w-3 h-3 opacity-30 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+                div.onclick = () => selectL1(cat, div);
+                list.appendChild(div);
+            });
+        }
+
+        function selectL1(l1, el) {
+            document.querySelectorAll('.l1-node').forEach(n => n.classList.remove('node-active'));
+            el.classList.add('node-active');
+            document.getElementById('l2-container').classList.remove('hidden');
+            document.getElementById('l3-container').classList.add('hidden');
+            document.getElementById('l4-container').classList.add('hidden');
+            const l2List = document.getElementById('l2-list');
+            l2List.innerHTML = '';
+            Object.keys(categoryData[l1]).forEach(l2 => {
+                const div = document.createElement('div');
+                div.className = "p-4 text-xs font-semibold text-slate-500 cursor-pointer hover:bg-slate-50 transition-colors flex justify-between items-center l2-node shrink-0 lg:shrink w-auto lg:w-full";
+                div.innerHTML = `<span class="whitespace-nowrap">${l2}</span><svg class="w-3 h-3 opacity-30 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+                div.onclick = () => selectL2(l1, l2, div);
+                l2List.appendChild(div);
+            });
+            el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+
+        function selectL2(l1, l2, el) {
+            document.querySelectorAll('.l2-node').forEach(n => n.classList.remove('node-active'));
+            el.classList.add('node-active');
+            document.getElementById('l3-container').classList.remove('hidden');
+            document.getElementById('l4-container').classList.add('hidden');
+            const l3List = document.getElementById('l3-list');
+            l3List.innerHTML = '';
+            Object.keys(categoryData[l1][l2]).forEach(l3 => {
+                const hasL4 = Array.isArray(categoryData[l1][l2][l3]);
+                const div = document.createElement('div');
+                div.className = "p-4 text-xs font-semibold text-slate-500 cursor-pointer hover:bg-slate-50 transition-colors flex justify-between items-center l3-node shrink-0 lg:shrink w-auto lg:w-full";
+                if (hasL4) {
+                    div.innerHTML = `<span class="whitespace-nowrap">${l3}</span><svg class="w-3 h-3 text-indigo-500 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+                    div.onclick = () => selectL3(l1, l2, l3, div);
+                } else {
+                    const key = `${l1} > ${l2} > ${l3}`;
+                    const checked = selectedItems.has(key) ? 'checked' : '';
+                    div.innerHTML = `<span class="whitespace-nowrap mr-3">${l3}</span><input type="checkbox" ${checked} class="w-4 h-4 accent-indigo-600 rounded" onclick="event.stopPropagation(); toggleSelection('${key}', this.checked)">`;
+                }
+                l3List.appendChild(div);
+            });
+            el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+
+        function selectL3(l1, l2, l3, el) {
+            document.querySelectorAll('.l3-node').forEach(n => n.classList.remove('node-active'));
+            el.classList.add('node-active');
+            document.getElementById('l4-container').classList.remove('hidden');
+            const l4List = document.getElementById('l4-list');
+            l4List.innerHTML = '';
+            categoryData[l1][l2][l3].forEach(l4 => {
+                const key = `${l1} > ${l2} > ${l3} > ${l4}`;
+                const checked = selectedItems.has(key) ? 'checked' : '';
+                const label = document.createElement('label');
+                label.className = "flex items-center gap-3 p-3 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-indigo-300 transition-all";
+                label.innerHTML = `<input type="checkbox" ${checked} class="w-4 h-4 accent-indigo-600" onchange="toggleSelection('${key}', this.checked)"><span class="text-[11px] font-bold text-slate-700">${l4}</span>`;
+                l4List.appendChild(label);
+            });
+            el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+
+        function toggleSelection(key, isChecked) {
+            if(isChecked) selectedItems.add(key);
+            else selectedItems.delete(key);
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const summary = document.getElementById('selection-summary');
+            const tags = document.getElementById('summary-tags');
+            const count = document.getElementById('sel-count');
+            tags.innerHTML = '';
+            count.innerText = selectedItems.size;
+            if(selectedItems.size > 0) {
+                summary.classList.remove('hidden');
+                selectedItems.forEach(item => {
+                    const parts = item.split(' > ');
+                    const div = document.createElement('div');
+                    div.className = "p-4 bg-slate-800 rounded-2xl flex justify-between items-center border border-white/5";
+                    div.innerHTML = `<div class="flex flex-col"><span class="text-[8px] text-slate-500 font-bold uppercase truncate max-w-[150px]">${parts.slice(0,-1).join(' / ')}</span><span class="text-xs text-white font-bold">${parts[parts.length-1]}</span></div><button type="button" onclick="removeItem('${item}')" class="text-red-400 font-black text-lg p-2">&times;</button>`;
+                    tags.appendChild(div);
+                });
+            } else { summary.classList.add('hidden'); }
+        }
+
+        function removeItem(key) {
+            selectedItems.delete(key);
+            updateSummary();
+            const checkedInputs = document.querySelectorAll('input[type="checkbox"]');
+            checkedInputs.forEach(input => {
+                // Refresh visible checkbox states
+            });
+        }
+
+        function clearAllSelections() {
+            selectedItems.clear();
+            updateSummary();
+            initL1();
+            document.getElementById('l2-container').classList.add('hidden');
+            document.getElementById('l3-container').classList.add('hidden');
+            document.getElementById('l4-container').classList.add('hidden');
+        }
+
+        function showStep(n) {
+            steps[n].classList.add("active");
+            document.getElementById("prevBtn").classList.toggle("hidden", n === 0);
+            document.getElementById("nextBtn").innerText = (n === steps.length - 1) ? "Submit Application" : "Continue Onboarding";
+            
+            // Update Sidebar/Topbar UI
+            document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+                indicator.classList.remove('active', 'completed');
+                if (index === n) {
+                    indicator.classList.add('active');
+                    // Mobile Scroll Center
+                    if(window.innerWidth < 1024) {
+                        indicator.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }
+                }
+                if (index < n) indicator.classList.add('completed');
+            });
+
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function nextPrev(n) {
+            if (n == 1 && currentStep == 4 && selectedItems.size == 0) {
+                notify("⚠️ Selection Required: Please choose at least one retail category.");
+                return;
+            }
+            steps[currentStep].classList.remove("active");
+            currentStep += n;
+            if (currentStep >= steps.length) {
+                notify("✅ Registration Received. Our team will review your application within 48 hours.");
+                setTimeout(() => location.reload(), 3000);
+                return;
+            }
+            showStep(currentStep);
+        }
+
+        function sendOTP() {
+            document.getElementById("otp_box").classList.remove("hidden");
+            notify("📲 Security code sent. Please check your WhatsApp.");
+        }
+
+        function notify(msg) {
+            const box = document.getElementById("msgBox");
+            document.getElementById("msgText").innerText = msg;
+            box.classList.remove("translate-y-32", "opacity-0");
+            setTimeout(() => box.classList.add("translate-y-32", "opacity-0"), 4000);
+        }
+
+        window.onload = () => { 
+            initL1(); 
+            showStep(0); 
+        };
+    </script>
+</body>
+</html>
